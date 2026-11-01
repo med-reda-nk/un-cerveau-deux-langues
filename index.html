@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101918" />
+  <meta name="description" content="Atlas interactif en français sur les réseaux du langage bilingue, les représentations distribuées et les avancées de l’IA." />
+  <title>Un cerveau, deux langues — Atlas de recherche interactif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=distributed-vectors-v1" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#network" aria-label="Un cerveau, deux langues : accueil"><span class="brand-mark">∿</span><span>FIELDNOTES <i>/</i> 08</span></a>
+    <nav class="main-nav" aria-label="Main sections">
+      <a href="#network" data-route="network"><span>01</span> Réseau du langage</a>
+      <a href="#representations" data-route="representations"><span>02</span> Sens distribué</a>
+      <a href="#ai" data-route="ai"><span>03</span> IA et cerveau</a>
+    </nav>
+    <a class="source-link" href="#references">Sources <span>↗</span></a>
+  </header>
+
+  <main>
+    <section id="page-network" class="page active" aria-labelledby="network-title">
+      <div class="page-intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ATLAS DE RECHERCHE INTERACTIF <span class="eyebrow-rule"></span> 2026</div>
+        <h1 id="network-title">Un cerveau,<br /><em>deux langues.</em></h1>
+        <p class="intro-copy">Suivez les systèmes qui permettent à une personne bilingue de transformer une intention en parole. Sélectionnez une région pour découvrir son rôle, ses connexions et ce que les données permettent — ou non — de conclure.</p>
+        <div class="intro-meta"><span>01 / 03</span><span>NEUROSCIENCES · LANGAGE · COGNITION</span></div>
+      </div>
+      <div class="brain-layout">
+        <div class="brain-stage">
+          <div class="stage-head"><div><span class="micro-label">HÉMISPHÈRE CÉRÉBRAL</span><span class="stage-title">Réseau de la parole et du langage</span></div><div class="view-controls"><button id="brain-toggle" aria-pressed="false">◉ <span>Voir les structures profondes</span></button><button id="reset-view" aria-label="Réinitialiser la vue du cerveau">↺ <span>Réinitialiser</span></button><span class="drag-hint">FAITES GLISSER POUR TOURNER · DÉFILEZ POUR ZOOMER</span></div></div>
+          <div class="brain-canvas-wrap"><canvas id="brain-canvas" aria-label="Modèle 3D interactif du cerveau. Faites glisser pour le tourner et sélectionnez une région pour en savoir plus."></canvas><div id="brain-labels" aria-hidden="true"></div><div class="loading-note" id="brain-loading">Chargement du modèle 3D…</div><div class="webgl-fallback" id="brain-fallback" hidden>La vue 3D est indisponible. Utilisez l’index des régions ci-dessous pour consulter les fiches.</div></div>
+          <div class="brain-foot"><div class="palette-legend"><span><i class="swatch shared"></i> Réseau partagé</span><span><i class="swatch l1"></i> Parcours L1</span><span><i class="swatch l2"></i> Recrutement L2</span><span><i class="swatch control"></i> Contrôle du langage</span></div><span class="schematic-note"><a href="https://doi.org/10.5281/zenodo.21678649" target="_blank" rel="noopener">MAILLE 3D ISSUE D’IRM · SCAN THE WORLD · CC BY-NC-SA 4.0 ↗</a></span></div>
+        </div>
+        <aside class="region-panel" aria-live="polite">
+          <div class="panel-top"><span class="micro-label">GUIDE DES RÉGIONS</span><span id="region-count">01 / 14</span></div>
+          <div id="region-detail"></div>
+          <div class="region-switcher"><button id="prev-region" aria-label="Région précédente">←</button><span>PARCOURIR LES RÉGIONS</span><button id="next-region" aria-label="Région suivante">→</button></div>
+        </aside>
+      </div>
+      <div class="below-grid">
+        <div class="process-card"><div class="section-kicker">PRODUCTION DE LA PAROLE <span>01—07</span></div><div class="process-flow" id="process-flow"></div><p class="caption">Ce parcours sert de repère pédagogique, sans imposer un ordre strict : le retour sensoriel et le contrôle du langage peuvent agir sur plusieurs étapes.</p></div>
+        <div class="inset-card"><div class="section-kicker">LE CONTRÔLE EST UN RÉSEAU <span>MÉDIAN + SOUS-CORTICAL</span></div><div class="inset-pair" id="control-insets"></div></div>
+      </div>
+      <div class="evidence-note"><span class="note-icon">i</span><p><strong>Comment lire cette carte.</strong> Les appellations « aire de Broca » et « aire de Wernicke » sont des repères utiles, mais le langage dépend de systèmes distribués et interactifs. Le recrutement varie selon la tâche, l’histoire linguistique, la maîtrise et la personne. Les plages colorées illustrent des voisinages fonctionnels approximatifs ; elles ne délimitent pas des régions anatomiques mesurées ni une carte diagnostique. Le maillage IRM représente le cerveau cérébral et ne comprend pas le cervelet ni le tronc cérébral.</p><a href="#references">Consulter les sources ↗</a></div>
+      <div class="page-next"><span>POURSUIVRE LA LECTURE</span><a href="#representations">Comment le sens est-il partagé ? <b>02 →</b></a></div>
+    </section>
+
+    <section id="page-representations" class="page" aria-labelledby="representations-title">
+      <div class="subpage-head"><div class="eyebrow"><span class="eyebrow-dot"></span> 02 / REPRÉSENTATIONS <span class="eyebrow-rule"></span> UN SCHÉMA À EXPLORER</div><h1 id="representations-title">Le sens est un <em>motif,</em><br />pas un point isolé.</h1><p class="intro-copy">Un mot n’habite pas un neurone ni un point unique du cerveau. Le sens émerge de motifs d’activité répartis entre des populations de neurones ; la recherche bilingue étudie leurs liens entre les langues.</p></div>
+      <div class="representation-lead"><div class="lead-number">A</div><div><span class="micro-label">IDÉE CENTRALE</span><h2>Même concept. Parcours neuronaux différents.</h2><p>Deux traductions peuvent activer des formes de mots différentes tout en partageant un voisinage sémantique. L’activité de populations cérébrales peut préserver des relations entre concepts malgré des unités activées ou des accès propres à chaque langue.</p></div><div class="lead-cite">CHEN ET COLL., 2026<br />YAN ET COLL., 2026</div></div>
+      <div class="rep-grid">
+        <div class="rep-visual-card"><div class="section-kicker">ESPACE DE REPRÉSENTATION <span>PROJECTION SCHÉMATIQUE · PAS DE DONNÉES NEURONALES</span></div><div class="rep-controls"><label for="language-slider">Accentuer une voie linguistique</label><div class="slider-ends"><span>L1 · FRANÇAIS</span><input id="language-slider" type="range" min="0" max="100" value="50" aria-label="Accentuer la voie illustrée en français ou en anglais" /><span>L2 · ANGLAIS</span></div></div><div id="rep-chart" role="img" aria-label="Projection illustrative en deux dimensions de concepts proches dans un espace de représentation bilingue"></div><div class="rep-caption"><span><i class="swatch shared"></i> voisinage conceptuel</span><span><i class="swatch l1"></i> entrée L1</span><span><i class="swatch l2"></i> entrée L2</span></div></div>
+        <div class="rep-explain"><article class="explain-block"><span class="micro-label">01 / REPRÉSENTATION</span><h3>Un code distribué</h3><p>Un concept est associé à un motif réparti entre de nombreuses unités. Les concepts proches tendent à avoir des motifs apparentés ; leur « distance » peut renseigner sur la similarité sémantique.</p></article><article class="explain-block"><span class="micro-label">02 / GÉOMÉTRIE</span><h3>Les relations peuvent persister</h3><p>Si le motif associé à <i>chien</i> est plus proche de celui de <i>loup</i> que de <i>chaise</i>, cette structure relationnelle peut rester reconnaissable entre les langues, même si l’activité exacte change.</p></article><article class="explain-block"><span class="micro-label">03 / ACCÈS</span><h3>Un accès propre à chaque langue</h3><p>Un système en aval peut lire une structure partagée à partir de directions ou d’indices liés à la langue. En informatique, l’espace latent partagé et les sorties distinctes forment une analogie, pas l’affirmation que le cerveau est un modèle de langue.</p></article><div class="study-callout"><span class="micro-label">DONNÉES RÉCENTES</span><p><b>Deux échelles complémentaires :</b> une étude d’IRM fonctionnelle publiée en 2026, menée auprès de six bilingues chinois–anglais, rapporte des représentations sémantiques corticales largement partagées et modulées selon les catégories. Une étude de neurones uniques menée en 2026 chez quatre patients bilingues anglais–espagnol rapporte une géométrie sémantique partagée dans l’hippocampe, avec un réglage et un accès différenciés selon la langue.</p><a href="#references">Comparer les études ↗</a></div></div>
+      </div>
+      <div class="schema-band"><div class="section-kicker">DES MOTS À UN ESPACE CONCEPTUEL PARTAGÉ <span>SCHÉMA</span></div><div id="schema-flow" class="schema-flow"></div><p class="caption">Ce schéma résume un cadre explicatif parmi d’autres. Il ne constitue pas un modèle complet ni définitif de la sémantique bilingue.</p></div>
+      <section class="rep-detail-grid" aria-label="Comprendre les représentations distribuées"><article><span class="micro-label">LES COMPOSANTES</span><h2>Un vecteur encode des régularités</h2><p>Dans un modèle, un texte est converti en une liste ordonnée de nombres. Chaque dimension isolée est rarement interprétable ; c’est le motif global qui porte des régularités apprises à partir des données et de l’objectif d’entraînement.</p></article><article><span class="micro-label">LES RELATIONS</span><h2>La proximité dépend de la tâche</h2><p>Une distance ou un produit scalaire sert à comparer des vecteurs. Les traductions peuvent être proches dans un espace multilingue, mais la proximité n’est ni une probabilité calibrée ni une preuve d’équivalence parfaite.</p></article><article><span class="micro-label">LE CERVEAU ET L’IA</span><h2>Analogie utile, mécanismes distincts</h2><p>Les neurosciences décrivent des motifs d’activité de populations neuronales. Les systèmes industriels calculent des vecteurs appris par optimisation. La notion de représentation distribuée rapproche les deux idées sans les confondre.</p></article></section>
+      <div class="page-next"><span>POURSUIVRE LA LECTURE</span><a href="#ai">Que peut révéler et construire l’IA ? <b>03 →</b></a></div>
+    </section>
+
+    <section id="page-ai" class="page" aria-labelledby="ai-title">
+      <div class="subpage-head"><div class="eyebrow"><span class="eyebrow-dot"></span> 03 / REPRÉSENTATIONS EN PRODUCTION <span class="eyebrow-rule"></span> ÉTAT DE L’INDUSTRIE</div><h1 id="ai-title">Des vecteurs au<br /><em>service des produits.</em></h1><p class="intro-copy">Dans les solutions actuelles, les représentations distribuées transforment textes, images ou sons en vecteurs recherchables. Elles alimentent recherche sémantique, bases vectorielles, systèmes RAG et outils multilingues ; voici leur chaîne d’usage et ses compromis.</p></div>
+      <div class="ai-tabs" role="tablist" aria-label="Usages industriels des représentations distribuées"><button role="tab" aria-selected="true" data-ai-tab="map">01 · VECTEURS ET RECHERCHE</button><button role="tab" aria-selected="false" data-ai-tab="decode">02 · CHAÎNE RAG</button><button role="tab" aria-selected="false" data-ai-tab="align">03 · MULTILINGUE</button><button role="tab" aria-selected="false" data-ai-tab="hybrid">04 · MULTIMODAL</button><button role="tab" aria-selected="false" data-ai-tab="limits">05 · QUALITÉ ET COÛTS</button></div>
+      <div id="ai-tab-content" class="ai-tab-content"></div>
+      <div class="timeline-wrap"><div class="section-kicker">CYCLE DE VIE D’UNE RECHERCHE VECTORIELLE <span>CHOISIR UNE ÉTAPE</span></div><div id="ai-timeline" class="ai-timeline"></div><div id="timeline-detail" class="timeline-detail"></div></div>
+      <div class="responsible-strip"><span class="micro-label">MESURES À SUIVRE EN PRODUCTION</span><div class="responsible-items"><span>Rappel des sources</span><span>nDCG / précision à k</span><span>Latence</span><span>Coût d’indexation et de requête</span><span>Résultats par langue</span></div></div>
+      <div class="page-next"><span>FIN DU GUIDE</span><a href="#references">Parcourir toutes les références <b>↗</b></a></div>
+    </section>
+
+    <section id="page-references" class="page" aria-labelledby="references-title">
+      <div class="subpage-head"><div class="eyebrow"><span class="eyebrow-dot"></span> BIBLIOTHÈQUE <span class="eyebrow-rule"></span> ÉTUDES PRIMAIRES ET REVUES</div><h1 id="references-title">Les données, <em>avec contexte.</em></h1><p class="intro-copy">Articles évalués par les pairs, revues de recherche et actes de conférences qui fondent ce guide. Les titres bibliographiques sont conservés dans leur langue de publication ; les liens renvoient aux éditeurs, à PubMed, à PMC ou à ACL Anthology.</p></div>
+      <div id="reference-list" class="reference-list"></div>
+      <div class="method-note"><span class="micro-label">PORTÉE ET MÉTHODE</span><p>L’anatomie cérébrale et les repères fonctionnels sont simplifiés à des fins pédagogiques. Les études d’IRM fonctionnelle et d’enregistrements hippocampiques de 2026 apportent des données récentes, mais leurs échantillons et tâches sont spécifiques et de petite taille. Les résultats d’IA sont rapportés comme des observations d’études, pas comme des garanties de performance. Le contrôle du langage et le système cortical sont décrits comme des réseaux en interaction ; aucune région n’est présentée comme exclusivement dédiée au langage.</p></div>
+      <div class="page-next"><span>RETOUR AU MODÈLE</span><a href="#network">Explorer de nouveau le cerveau <b>01 →</b></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>FIELDNOTES 08 <i>/</i> BILINGUISME ET IA</span><span>SYNTHÈSE PÉDAGOGIQUE · PAS UN OUTIL CLINIQUE</span><span>ÉLABORÉ À PARTIR DES DOCUMENTS DU PROJET ET DE LA LITTÉRATURE CITÉE</span></footer>
+  <script type="module" src="app.js?v=distributed-vectors-v1"></script>
+</body>
+</html>

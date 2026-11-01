@@ -1,0 +1,7 @@
+Brain mesh: “Brain”, Scan the World (2026), Zenodo record 21678649.
+DOI: https://doi.org/10.5281/zenodo.21678649
+Source: https://zenodo.org/records/21678649
+License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+The GLB is redistributed as downloaded. The viewer applies real-time lighting and color for legibility; language-region markers are independent educational overlays and are not part of the anatomical mesh.
+
+Source description: MRI-derived cerebrum surface mesh. The source record states that the model does not include the cerebellum or brain stem.
