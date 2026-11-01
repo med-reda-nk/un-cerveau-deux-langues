@@ -8,3 +8,9 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 ~$*
+/*.pdf
+/*.pptx
+/*.zip
+/*.png
+/*.svg
+/build_*.cjs
