@@ -252,3 +252,4 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.01
 #page-network h1 em,#page-representations h1 em,#page-ai h1 em,#page-references h1 em{color:#77777e;-webkit-text-fill-color:#77777e;background:none;font-style:normal}
 #page-network.page{padding-top:0}
 @media(max-width:620px){#page-network.page{padding-top:0}}
+.brand-brain-icon{width:25px;height:25px;flex:0 0 25px;fill:none;stroke:#4f5055;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s,transform .2s}.brand:hover .brand-brain-icon{stroke:#111113;transform:scale(1.06)}
