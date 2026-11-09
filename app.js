@@ -42,7 +42,7 @@ const frMilestones=[
 let THREE,OrbitControls;
 const colorMap={shared:0x008f83,l1:0x2864d6,l2:0xe97813,control:0x7041c4};
 const colorHex={shared:'#008f83',l1:'#2864d6',l2:'#e97813',control:'#7041c4'};
-const pageIds=['network','representations','ai','references'];
+const pageIds=['network','representations','ai','memory','references'];
 let brainResize=()=>{};
 function resizeBrain(){brainResize()}
 let activeRegion=0;
@@ -61,7 +61,7 @@ document.querySelectorAll('[data-inset-regions]').forEach(el=>{const open=()=>{c
 
 const schemaEl=document.getElementById('schema-flow');schemaEl.innerHTML=schema.map((s,i)=>`${i?'<div class="schema-arrow">→</div>':''}<div class="schema-node"><em>${s[0]}</em><strong>${s[1]}</strong><small>${s[2]}<br>${s[3]}</small></div>`).join('');
 
-const refEl=document.getElementById('reference-list');refEl.innerHTML=references.map((r,i)=>`<article class="reference-item"><span class="reference-index">${String(i+1).padStart(2,'0')}</span><div><h2>${r.title}</h2><p>${r.authors} · ${r.venue}${r.doi?` · DOI: ${r.doi}`:''}<br>${r.kind}</p></div><a href="${r.url}" target="_blank" rel="noopener">ACCÈS LIBRE ↗</a></article>`).join('');
+const refEl=document.getElementById('reference-list');refEl.innerHTML=references.map((r,i)=>`<article class="reference-item"><span class="reference-index">${String(i+1).padStart(2,'0')}</span><div><h2>${r.title}</h2><p>${r.authors} · ${r.venue}${r.doi?` · DOI: ${r.doi}`:''}<br>${r.kind}</p></div><a href="${r.url}" target="_blank" rel="noopener">${r.id==='sun23'?'PDF INTÉGRAL ↗':'ACCÈS LIBRE ↗'}</a></article>`).join('');
 
 function renderAiTab(name){const d=aiPanels[name];document.getElementById('ai-tab-content').innerHTML=`<div class="ai-content-main"><span class="micro-label">${d.eyebrow}</span><h2>${d.title}</h2><p>${d.body}</p><a class="ai-cite" href="${sourceUrl(d.source)}" target="_blank" rel="noopener">OUVRIR LA DOCUMENTATION ↗</a></div><div class="ai-visual"><div class="ai-pipeline">${d.steps.map((s,i)=>`<div class="ai-step"><b>0${i+1}</b><span>${s}</span></div>`).join('')}</div><div class="ai-practical"><span>MISE EN PRATIQUE</span><p>${d.practice}</p></div><div class="ai-caution"><b>Limite à connaître</b><br>${d.caution}</div></div>`;}
 document.querySelectorAll('[data-ai-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ai-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));renderAiTab(b.dataset.aiTab)}));renderAiTab('map');
@@ -75,6 +75,24 @@ const conceptPoints=[{x:176,y:111,a:'CHIEN',b:'DOG',cluster:'animal'},{x:229,y:8
 repChart.innerHTML=`<svg class="embedding-chart" viewBox="0 0 800 430" role="img" aria-labelledby="embedding-title embedding-desc"><title id="embedding-title">Proximité illustrative de concepts bilingues</title><desc id="embedding-desc">Projection en deux dimensions de mots français et anglais. Les mots de sens voisin sont regroupés. Ce schéma ne représente pas des données neuronales ni les coordonnées réelles d’un modèle.</desc><defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#53665d"/></marker></defs><rect x="64" y="30" width="680" height="322" rx="4" fill="#fbfcf9" stroke="#e0e5df"/><g class="chart-grid">${[94,158,222,286].map(y=>`<line x1="64" y1="${y}" x2="744" y2="${y}"/>`).join('')}${[200,336,472,608].map(x=>`<line x1="${x}" y1="30" x2="${x}" y2="352"/>`).join('')}</g><g class="chart-clusters"><ellipse cx="218" cy="120" rx="94" ry="72"/><ellipse cx="458" cy="134" rx="106" ry="79"/><ellipse cx="615" cy="246" rx="91" ry="65"/></g><g class="chart-axes"><line x1="64" y1="352" x2="744" y2="352"/><line x1="64" y1="30" x2="64" y2="352"/></g><text class="chart-axis-label" x="404" y="392" text-anchor="middle">DIMENSION PROJETÉE 1</text><text class="chart-axis-label" transform="translate(20 190) rotate(-90)" text-anchor="middle">DIMENSION PROJETÉE 2</text><text class="chart-note" x="76" y="20">PROJECTION 2D · POSITIONS ILLUSTRATIVES (PAS UN ESPACE MESURÉ)</text>${conceptPoints.map((p,i)=>`<g class="concept-pair" data-index="${i}"><line class="pair-link" x1="${p.x-5}" y1="${p.y-5}" x2="${p.x+7}" y2="${p.y+9}"/><circle class="point-l1" cx="${p.x-5}" cy="${p.y-5}" r="5"/><circle class="point-l2" cx="${p.x+7}" cy="${p.y+9}" r="5"/><text class="point-label l1-label" x="${p.x-14}" y="${p.y-12}" text-anchor="end">${p.a}</text><text class="point-label l2-label" x="${p.x+15}" y="${p.y+19}">${p.b}</text></g>`).join('')}<g class="plot-key"><circle class="point-l1" cx="580" cy="378" r="5"/><text x="591" y="382">FR · L1</text><circle class="point-l2" cx="665" cy="378" r="5"/><text x="676" y="382">EN · L2</text></g></svg>`;
 function drawRepresentations(){const amount=Number(slider.value)/100;repChart.style.setProperty('--l1-strength',String(1-amount*.68));repChart.style.setProperty('--l2-strength',String(.32+amount*.68));repChart.dataset.balance=amount<.35?'L1 davantage accentuée':amount>.65?'L2 davantage accentuée':'accès équilibrés';}
 slider.addEventListener('input',drawRepresentations);drawRepresentations();
+
+// Qualitative Go-CLS explainer: this is an interactive concept diagram, not simulated data.
+const predictabilitySlider=document.getElementById('predictability-slider');
+if(predictabilitySlider){
+ const balance=document.getElementById('memory-balance');
+ const state=document.getElementById('predictability-state');
+ const explanation=document.getElementById('predictability-explanation');
+ const episode=document.getElementById('episode-balance');
+ const generalization=document.getElementById('generalization-balance');
+ const foot=document.getElementById('balance-foot');
+ const updateMemoryExplorer=()=>{
+  const value=Number(predictabilitySlider.value);
+  if(value<34){balance.dataset.level='low';state.textContent='Faible';episode.textContent='Épisode à préserver';generalization.textContent='Transfert limité';explanation.textContent='La relation contient peu de signal prévisible. Dans le cadre proposé, un transfert massif risque de faire apprendre les fluctuations : les détails restent surtout accessibles par la trace épisodique.';foot.textContent='Conserver les détails vécus ; ne pas transformer les coïncidences en règle générale.';}
+  else if(value>66){balance.dataset.level='high';state.textContent='Élevée';episode.textContent='Épisode disponible';generalization.textContent='Règle consolidée';explanation.textContent='La relation est assez fiable pour aider à prédire de nouveaux cas. Une consolidation plus complète peut améliorer à la fois l’apprentissage du motif et la généralisation.';foot.textContent='Quand le signal est stable, le transfert renforce une régularité utile au-delà de l’épisode.';}
+  else{balance.dataset.level='middle';state.textContent='Intermédiaire';episode.textContent='Épisode préservé';generalization.textContent='Transfert sélectif';explanation.textContent='Le signal coexiste avec une part imprévisible. Go-CLS propose de limiter le replay au moment où davantage de transfert ne réduit plus l’erreur sur des cas nouveaux.';foot.textContent='Le système conserve l’épisode et consolide les régularités qui se répètent.';}
+ };
+ predictabilitySlider.addEventListener('input',updateMemoryExplorer);updateMemoryExplorer();
+}
 
 let brain=null,usingCanvasFallback=false;const loading=document.getElementById('brain-loading'),fallback=document.getElementById('brain-fallback');
 function surfacePoint(x,y,z){const nx=x,ny=y,nz=z;const factor=1+0.032*Math.sin(nx*14+ny*7)*Math.cos(ny*13-nz*9)+.018*Math.sin(nx*23+nz*11);return new THREE.Vector3(nx*1.55*factor,ny*1.10*factor,nz*.78*factor)}
