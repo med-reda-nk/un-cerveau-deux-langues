@@ -42,12 +42,12 @@ const frMilestones=[
 let THREE,OrbitControls;
 const colorMap={shared:0x008f83,l1:0x2864d6,l2:0xe97813,control:0x7041c4};
 const colorHex={shared:'#008f83',l1:'#2864d6',l2:'#e97813',control:'#7041c4'};
-const pageIds=['network','representations','ai','memory','references'];
+const pageIds=['network','representations','ai','memory','protein','references'];
 let brainResize=()=>{};
 function resizeBrain(){brainResize()}
 let activeRegion=0;
 
-function navigate(){const route=location.hash.replace('#','')||'network';const key=pageIds.includes(route)?route:'network';document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${key}`));document.querySelectorAll('.main-nav a').forEach(el=>el.classList.toggle('active',el.dataset.route===key));if(key==='network')resizeBrain();window.scrollTo({top:0,behavior:'smooth'});}
+function navigate(){const route=decodeURIComponent(location.hash.slice(1));const target=route?document.getElementById(route):null;const isPageRoute=pageIds.includes(route);const owningPage=target?.closest('.page');const nestedRoute=owningPage?.id.startsWith('page-')?owningPage.id.slice(5):'';const key=isPageRoute?route:pageIds.includes(nestedRoute)?nestedRoute:'network';document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${key}`));document.querySelectorAll('.main-nav a').forEach(el=>el.classList.toggle('active',el.dataset.route===key));if(key==='network')resizeBrain();if(target&&!isPageRoute){requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}));}else{window.scrollTo({top:0,behavior:'smooth'});}}
 window.addEventListener('hashchange',navigate);navigate();
 
 function sourceUrl(id){return references.find(r=>r.id===id)?.url||'#references';}

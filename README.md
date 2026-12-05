@@ -29,6 +29,8 @@ Le dépôt inclut `netlify.toml` : Netlify lance `npm run build` avec Node.js 22
 - **01 · Réseau du langage** : maillage cérébral 3D interactif, régions sélectionnables et fiches pédagogiques.
 - **02 · Sens distribué** : projection illustrative des voisinages conceptuels, explications des vecteurs et distinction entre représentations neuronales et calculées.
 - **03 · IA en production** : embeddings, recherche vectorielle, RAG, reranking, multilinguisme, multimodalité et critères d’évaluation.
+- **04 · Mémoire** : explication interactive du modèle Go-CLS et de ses limites biologiques.
+- **05 · Mémoire & molécules** : parcours visuel de la consolidation hippocampo-corticale aux engrammes, à la plasticité synaptique et aux protéines, avec niveau de preuve et sources.
 - **Sources** : études de neurosciences, publications de recherche et documentation officielle des fournisseurs.
 
 ## Notes scientifiques et attribution

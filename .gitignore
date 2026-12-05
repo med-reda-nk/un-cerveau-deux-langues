@@ -14,3 +14,12 @@ pnpm-debug.log*
 /*.png
 /*.svg
 /build_*.cjs
+/Discover/
+/tmp/
+/.codex-build-*/
+/notes.txt
+/vite-local*.log
+/render-brain.html
+/public/brain-highres-optimized.glb
+/public/brain-highres-welded.glb
+*.inspect.ndjson
