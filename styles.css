@@ -633,3 +633,168 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.01
 #page-ai .glossary-grid dd{font-size:10px;line-height:1.7}
 #page-ai .brain-bridge-table p{font-size:10px;line-height:1.7}
 #page-ai .industry-source-grid small,#page-ai .industry-source-note{font-size:10px;line-height:1.65}
+
+/* Small-screen layout: keep navigation reachable and let dense content breathe. */
+@media(max-width:760px){
+  html{scroll-padding-top:112px}
+  body{overflow-x:hidden}
+  .topbar{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand source" "nav nav";gap:4px 12px;padding:8px 14px 0}
+  .brand{grid-area:brand;min-width:0;min-height:38px;font-size:10px;letter-spacing:.07em}
+  .brand-brain-icon{width:26px;height:26px;flex:0 0 26px}
+  .source-link{grid-area:source;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;font-size:10px;white-space:nowrap}
+  .main-nav{grid-area:nav;order:initial;width:calc(100% + 28px);height:44px;margin:0 -14px;padding:0 14px 7px;display:flex;justify-content:flex-start;gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .main-nav::-webkit-scrollbar{display:none}
+  .main-nav a{height:36px;min-height:36px;flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 11px;border:1px solid #e4e4e7;border-radius:999px;background:rgba(255,255,255,.82);color:#54545a;font-size:10px;white-space:nowrap;scroll-snap-align:start}
+  .main-nav a span{display:inline;color:#8b8b92;font-size:9px}
+  .main-nav a.active{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+  .main-nav a.active span{color:#c6c6ca}
+  .main-nav a.active:after{display:none}
+  .page{width:100%;padding:32px 16px 48px;overflow:clip}
+  .page-intro{display:block;padding-bottom:24px}
+  .page-intro .eyebrow{font-size:8px;line-height:1.6;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  h1{font-size:clamp(38px,11vw,54px);line-height:.98;letter-spacing:-.06em;margin-bottom:12px;overflow-wrap:anywhere}
+  .intro-copy{font-size:14px;line-height:1.65}
+  .intro-meta{position:static;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:8px;line-height:1.5}
+  .page [id]{scroll-margin-top:116px}
+
+  /* The 3D view and its explanation become consecutive, touch-friendly blocks. */
+  #page-network.page{padding:22px 14px 42px}
+  #page-network .brain-layout{display:flex;flex-direction:column;gap:12px;min-height:0;margin-top:0;padding:0}
+  #page-network .brain-title{position:static;display:block;width:auto;margin:0;padding:4px 2px 6px;text-align:left;align-items:flex-start}
+  #page-network #network-title{font-size:clamp(39px,11vw,54px);line-height:.94;margin:0}
+  #page-network .brain-stage{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid #e4e4e7;border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.045)}
+  #page-network .stage-head{position:static;order:0;display:flex;align-items:center;justify-content:flex-end;min-height:54px;padding:9px 10px 0}
+  #page-network .view-controls{width:100%;justify-content:flex-end;gap:7px}
+  #page-network .view-controls button{min-height:38px;padding:8px 10px;border-radius:11px;background:#fff;font-size:11px}
+  #page-network .view-controls button span{display:inline}
+  #page-network .brain-canvas-wrap{position:relative;order:1;width:100%;height:clamp(310px,92vw,410px);min-height:0;max-height:none;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#fff 0%,#f7f7f6 76%,#f0f0ef 100%)}
+  #page-network #brain-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  #page-network .brain-foot{position:static;order:2;left:auto;bottom:auto;width:100%;max-width:none;transform:none;display:flex;align-items:stretch;gap:11px;padding:13px;border:0;border-top:1px solid #ececef;border-radius:0;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #page-network .palette-legend{justify-content:flex-start;gap:8px 12px}
+  #page-network .palette-legend>span{font-size:9px;line-height:1.4}
+  #page-network .brain-region-nav{width:100%;margin:0;padding:9px 0 0;border-top:1px solid #f0f0f2;font-size:8px}
+  #page-network .brain-region-nav button{width:38px;height:36px;border-radius:10px;background:#f8f8f9}
+  #page-network .schematic-note{font-size:8px;line-height:1.5}
+  #page-network .region-panel{position:static;inset:auto;width:auto;max-height:none;min-height:0;overflow:visible;transform:none;display:flex;padding:16px;border:1px solid #e4e4e7;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(0,0,0,.035);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #page-network .region-panel:before{display:none}
+  #page-network .panel-top{padding-bottom:10px}
+  #page-network .region-number{font-size:36px;margin:13px 0 5px}
+  #page-network .region-panel h2{font-size:24px;line-height:1.12}
+  #page-network .region-panel .region-summary{font-size:13px;line-height:1.6}
+  #page-network .fact-block{padding:11px 0}
+  #page-network .fact-block p{font-size:12px;line-height:1.6}
+  #page-network .region-switcher{margin-top:8px}
+  #page-network .loading-note,#page-network .webgl-fallback{left:50%;bottom:10px;max-width:calc(100% - 24px);transform:translateX(-50%);text-align:center;line-height:1.45}
+  #page-network .below-grid{grid-template-columns:1fr;gap:12px;margin-top:12px}
+  #page-network .process-card,#page-network .inset-card{padding:16px}
+  #page-network .process-flow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}
+  #page-network .process-step:nth-child(4):after{display:none}
+
+  .rep-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rep-grid,.rep-detail-grid,.rep-detail-grid,.rep-visual-card,.rep-explain{min-width:0}
+  .rep-grid{grid-template-columns:1fr;gap:12px}
+  .rep-visual-card{padding:15px 12px}
+  .rep-visual-card .section-kicker{align-items:flex-start;flex-direction:column;gap:5px}
+  .rep-controls{gap:10px}
+  .slider-ends{gap:7px}
+  .slider-ends span{font-size:8px}
+  .embedding-chart{width:100%;height:auto}
+  .chart-axis-label{font-size:12px}
+  .chart-note{font-size:10px}
+  .point-label{font-size:12px}
+  .rep-caption{flex-wrap:wrap;gap:8px 14px}
+  .rep-detail-grid{grid-template-columns:1fr;gap:9px}
+  .rep-detail-grid article{padding:16px}
+  .representation-lead{grid-template-columns:38px minmax(0,1fr);gap:10px}
+  .lead-number{font-size:30px}
+  .lead-cite{grid-column:2;text-align:left}
+  .schema-flow{grid-template-columns:1fr;gap:8px}
+  .schema-arrow{height:14px;transform:rotate(90deg)}
+
+  .ai-tabs{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:5px;-webkit-overflow-scrolling:touch}
+  .ai-tabs::-webkit-scrollbar{display:none}
+  .ai-tabs button{flex:0 0 auto;min-height:42px;padding:10px 13px;font-size:10px;white-space:nowrap}
+  .ai-tab-content{grid-template-columns:1fr;gap:16px;padding:18px 15px;min-height:0}
+  .ai-content-main h2{font-size:clamp(23px,7vw,30px);line-height:1.12}
+  .ai-pipeline{grid-template-columns:1fr;gap:4px}
+  .ai-step{min-height:52px}
+  .ai-timeline{grid-template-columns:1fr;gap:0;margin-left:4px}
+  .timeline-item{min-height:0;padding:10px 12px 10px 23px}
+  .timeline-item:after{display:none}
+  .timeline-item small{max-width:none}
+  .industry-toc{position:sticky;z-index:10;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap}
+  .industry-toc::-webkit-scrollbar{display:none}
+  .industry-toc>span{flex:0 0 auto}
+  .industry-toc a{flex:0 0 auto;min-height:36px;display:inline-flex;align-items:center;padding:8px 10px;font-size:9px}
+  #page-ai .industry-hero{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
+  #page-ai .industry-hero h2{font-size:clamp(37px,10vw,54px);line-height:.98;overflow-wrap:anywhere}
+  #page-ai .industry-hero>div>p{font-size:14px;line-height:1.65}
+  #page-ai .ai-industry-intro{padding:15px;margin:0 0 18px}
+  #page-ai .ai-industry-intro p{font-size:13px;line-height:1.65}
+  #page-ai .ai-industry-intro a{min-height:40px;display:inline-flex;align-items:center}
+  #page-ai .industry-walkthrough{padding:16px 12px}
+  #page-ai .walkthrough-steps,#page-ai .industry-tech-grid,#page-ai .industry-source-grid,#page-ai .choose-grid{grid-template-columns:1fr}
+  #page-ai .industry-metrics,#page-ai .metric-explainer{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-ai .glossary-grid{grid-template-columns:1fr}
+  #page-ai .industry-layer-stack article{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px}
+  #page-ai .industry-table-wrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  #page-ai .industry-table{min-width:680px}
+  #page-ai .brain-bridge-table{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  #page-ai .brain-bridge-head,#page-ai .brain-bridge-table>div:not(.brain-bridge-head){min-width:620px}
+
+  #page-memory.page,#page-protein.page{padding:34px 16px 48px}
+  #page-memory h1,#page-protein h1{font-size:clamp(38px,10.5vw,52px);line-height:.99}
+  .memory-kicker,#page-protein .protein-kicker{flex-wrap:wrap;row-gap:7px;font-size:8px;line-height:1.6}
+  .memory-deck,#page-protein .protein-deck{font-size:15px;line-height:1.7}
+  .memory-actions{gap:8px}
+  .memory-actions a,.memory-citation>a{min-height:42px;max-width:100%;font-size:11px;line-height:1.4}
+  .memory-thesis-card{grid-template-columns:1fr;gap:9px;margin-bottom:48px;padding:18px}
+  .memory-thesis-card h2{font-size:22px}
+  .memory-model-flow{grid-template-columns:1fr;gap:8px}
+  .memory-model-flow>i{transform:rotate(90deg);justify-self:center}
+  .memory-explorer,.memory-compare,.memory-uncertainty,.memory-critical,.memory-methods,.memory-section{margin-bottom:48px}
+  .memory-compare-grid,.memory-result-grid,.memory-uncertainty-grid,.memory-method-grid,.memory-critical-grid{grid-template-columns:1fr}
+  .memory-balance{grid-template-columns:1fr;gap:10px}
+  .memory-balance-visual{min-height:180px}
+  .memory-citation{grid-template-columns:1fr;gap:14px}
+  #page-protein .protein-head-meta{gap:8px 14px;flex-wrap:wrap;font-size:8px;line-height:1.5}
+  #page-protein .protein-thesis{grid-template-columns:25px minmax(0,1fr);gap:10px;margin-bottom:42px;padding:14px}
+  #page-protein .protein-level{grid-template-columns:1fr;gap:12px;padding:34px 0}
+  #page-protein .level-index{position:static;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px}
+  #page-protein .level-index>span{font-size:29px}
+  #page-protein .level-index small{font-size:8px}
+  #page-protein .level-index i{font-size:9px}
+  #page-protein .protein-cards{grid-template-columns:1fr;gap:9px}
+  #page-protein .protein-card{min-height:0;padding:15px}
+  #page-protein .protein-card h3{font-size:20px}
+  #page-protein .protein-card p{font-size:12px;line-height:1.65}
+  #page-protein .protein-card>small{font-size:10px;line-height:1.55}
+  #page-protein .protein-source-grid{grid-template-columns:1fr}
+  #page-protein .protein-verdict{margin:44px 0;padding:24px 16px}
+  #page-protein .protein-verdict h2{font-size:clamp(23px,7vw,32px)}
+  #page-protein .synapse-illustration,#page-protein .molecule-stage{max-width:100%;overscroll-behavior-x:contain;scrollbar-color:#d4d7d1 transparent}
+  #page-protein .synapse-illustration svg{min-width:560px}
+  #page-protein .molecule-stage svg{min-width:640px}
+  .reference-item{grid-template-columns:30px minmax(0,1fr);gap:9px}
+  .reference-item a{grid-column:2;text-align:left;overflow-wrap:anywhere}
+  .site-footer{align-items:flex-start;gap:9px;padding:22px 16px;font-size:8px;line-height:1.5}
+}
+
+@media(max-width:420px){
+  .topbar{padding-left:12px;padding-right:12px}
+  .main-nav{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .brand{font-size:9px}
+  .page{padding-left:13px;padding-right:13px}
+  #page-network.page{padding-left:11px;padding-right:11px}
+  #page-network .view-controls button{padding:7px 8px;font-size:10px}
+  #page-network .view-controls button span{font-size:9px}
+  .rep-overview{grid-template-columns:1fr}
+  #page-ai .industry-metrics,#page-ai .metric-explainer{grid-template-columns:1fr}
+  #page-memory.page,#page-protein.page{padding-left:13px;padding-right:13px}
+  #page-protein .protein-thesis{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .page{animation:none}
+  html{scroll-behavior:auto}
+}
